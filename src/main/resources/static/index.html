@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authware</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+
+<header class="site-header">
+  <a href="/" class="brand">
+    <img src="/images/authwareLogo.png" alt="AuthWare logo" class="header-logo" />
+    <span class="brand-name">Auth<span>Ware</span></span>
+  </a>
+</header>
+
+
+
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="moto">
+        <span class="moto-hero">Protact Your <span> Identity -</span></span>
+      </div>
+      <h1>Your account,<br><em>protected properly.</em></h1>
+      <p class="hero-copy">Register with email verification, sign in securely, and keep your personal area private.</p>
+      <div class="security-note"><span>●</span> Passwords are encrypted · Sessions use JWT</div>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <div class="tabs">
+        <button class="tab active" data-panel="login-panel">Sign in</button>
+        <button class="tab" data-panel="register-panel">Create account</button>
+      </div>
+
+      <div id="notice" class="notice" hidden></div>
+
+      <form id="login-panel" class="panel active">
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to continue to your dashboard.</p>
+        <label>Email<input name="email" type="email" autocomplete="email" required
+            placeholder="you@example.com"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required
+            placeholder="Your password"></label>
+        <button class="primary" type="submit">Sign in <span>→</span></button>
+      </form>
+
+      <form id="register-panel" class="panel" hidden>
+        <h2>Create your account</h2>
+        <p class="muted">We will send a six-digit verification code.</p>
+        <label>Email<input name="email" type="email" autocomplete="email" required
+            placeholder="you@example.com"></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required
+            placeholder="At least 8 characters"></label>
+        <button class="primary" type="submit">Send verification code <span>→</span></button>
+      </form>
+
+      <form id="verify-panel" class="panel" hidden>
+        <h2>Check your inbox</h2>
+        <p class="muted">Enter the six-digit code sent to <strong id="verify-email"></strong>.</p>
+        <input type="hidden" name="email">
+        <label>Verification code<input name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required
+            placeholder="000000"></label>
+        <button class="primary" type="submit">Verify email <span>→</span></button>
+        <button class="link-button" id="back-to-register" type="button">Use a different email</button>
+      </form>
+
+      <section id="dashboard-panel" class="panel" hidden>
+        <p class="eyebrow">PRIVATE DASHBOARD</p>
+        <h2>You’re signed in.</h2>
+        <p class="muted">Authenticated as <strong id="user-email"></strong></p>
+        <div class="dashboard-status"><span>✓</span> Your session is active</div>
+        <button class="primary" id="logout" type="button">Sign out <span>→</span></button>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+
+</html>

@@ -1,6 +1,6 @@
 # Authsystem
 
-A Spring Boot authentication starter with email OTP verification, BCrypt password hashing, JWT sessions, a protected profile endpoint, and a small browser client served from the same application.
+A Spring Boot authentication starter with email OTP verification, BCrypt password hashing, JWT sessions, a protected profile endpoint, and a small browser client served from the same application. it was my IV-1 Mini Project,
 
 ## Run locally
 
